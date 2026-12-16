@@ -33,7 +33,12 @@ function startGL(){
  function render(){
   if(visible&&log&&video.readyState>=2){
    const t=video.currentTime,idx=Math.min(log.samples.length-1,Math.max(0,Math.floor(t*30+.001))),j=log.samples[idx];
-   const yaw=fixedYaw??(j[6]+off+(back&&scene.id=='cross' ? -.36 : 0));
+   const tracked=log.viewTrack?.[idx]
+   const chaseAlt=back&&scene.id=='cross',roofAlt=!back&&scene.id=='field'
+   const bearing=chaseAlt?j[6]-Math.atan2(.64,1.70):roofAlt?j[6]:(tracked?.[0]??j[6])
+   const basePitch=chaseAlt?-.353:roofAlt?-.175:(tracked?.[1]??-.38)
+   const yaw=fixedYaw??(bearing+off)
+   if(fixedYaw===null)tilt=basePitch-(innerHeight<550?.064:0)
    if(idx!==lastVideoFrame){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,video);lastVideoFrame=idx}
    gl.uniform4f(eye,yaw,tilt,Math.tan(.575/zoom),canvas.width/canvas.height);gl.drawArrays(gl.TRIANGLES,0,3)
    if(frame!=idx||Math.abs(yaw-lastYaw)>.002){hud(t,j,yaw);frame=idx;lastYaw=yaw}
@@ -69,25 +74,25 @@ function titles(){
  $('routeName').textContent='0'+(i+1)+'    '+(zh?scene.cn:scene.en)
  document.querySelector('#library small').textContent=String(catalog.length).padStart(2,'0');$('shot').textContent=log?.preview?pick('实跑片段','Drive preview'):preview?pick('12 秒样片','12s preview'):pick('闭环仿真','Closed-loop simulation')
  $('where').textContent=scene.id!='field'?pick('东京 · 涩谷','Tokyo · Shibuya'):pick('行驶轨迹','Route')
- $('cam').innerHTML=icon('cam')+'<span>'+(back?pick('侧后','Chase'):pick('随车','Roof'))+'</span>';$('cam').hidden=!scene.back||preview
+ $('cam').innerHTML=icon('cam')+'<span>'+(back?(scene.id=='field'?pick('跟拍','Follow'):pick('侧后','Chase')):(scene.id=='field'?pick('车顶','Roof'):pick('跟拍','Follow')))+'</span>';$('cam').hidden=!scene.back||preview
  $('identity').textContent=log?log.model+' · '+log.job:''
  $('sound').innerHTML=icon(silent?'mute':'vol');$('play').innerHTML=icon(video.paused?'play':'pause')
 }
 function wake(){
  document.body.classList.remove('still');clearTimeout(stillTimer);stillTimer=setTimeout(()=>{if(!study&&!video.paused&&!$('dialog').open&&!sticky)document.body.classList.add('still')},5200)
 }
-let fixedYaw=null;function home(){off=0;fixedYaw=null;tilt=scene.id=='yoko'?-.32:scene.id=='field'?(log?.camera=='island_roof'&&!back ? .035 : -.35):-.17;zoom=1;wake()}
+let fixedYaw=null;function home(){off=0;fixedYaw=null;zoom=1;wake()}
 function source(at=0,run=true){
- lastVideoFrame=frame=-1;targetSeek=at;was=run;video.pause();video.src='media/'+(preview?(scene.id=='yoko'?'yoko-preview':'preview'):scene.id+'-'+(back?'back':quality))+'.mp4';video.muted=silent;video.load();titles()
+ lastVideoFrame=frame=-1;targetSeek=at;was=run;video.pause();video.src='media/'+(preview?(scene.id=='yoko'?'yoko-preview':'preview'):scene.id+'-'+(back?'back':quality))+'.mp4'+(!back&&['bridge','hill','cross'].includes(scene.id)?'?v=cam2':'');video.muted=silent;video.load();titles()
 }
 async function load(n){
- const id=++stamp;scene=catalog.find(k=>k.id==n)||catalog[0];back=(id===1&&scene.back&&key.get('view')=='chase');log=null
+ const id=++stamp;scene=catalog.find(k=>k.id==n)||catalog[0];back=scene.id=='field'?(id!==1||key.get('view')!=='roof'):!!(id===1&&scene.back&&key.get('view')=='chase');log=null
  if(scene.id!='cross'&&scene.id!='yoko')preview=false
- $('cover').style.backgroundImage='url("media/'+scene.id+'.jpg")'
+ $('cover').style.backgroundImage='url("media/'+scene.id+'.jpg?v=cam2")'
  $('cover').classList.remove('ready'); $('loading').hidden=false; titles()
- if(location.protocol.startsWith('http')){const url=new URL(location.href);url.searchParams.set('scene',scene.id);if(!back)url.searchParams.delete('view');if(preview)url.searchParams.set('preview','1');else url.searchParams.delete('preview');history.replaceState(null,'',url)}
+ if(location.protocol.startsWith('http')){const url=new URL(location.href);url.searchParams.set('scene',scene.id);if(scene.id=='field'&&!back)url.searchParams.set('view','roof');else if(back)url.searchParams.set('view','chase');else url.searchParams.delete('view');if(preview)url.searchParams.set('preview','1');else url.searchParams.delete('preview');history.replaceState(null,'',url)}
  if(!scene.quality.includes(quality))quality=scene.quality[0]||'4k'
- const q=await fetch('media/'+scene.id+'.json')
+ const q=await fetch('media/'+scene.id+'.json?v=cam2')
  if(!q.ok)throw Error('No replay');const l=await q.json();if(id!==stamp)return
  log=l;home();mapBuild();source();wake()
 }
@@ -147,7 +152,7 @@ function panel(mode){
  const d=$('dialog'),p=$('panel'),title=$('dialogTitle')
  if(mode=='list'){
   title.textContent=pick('选择场景','Choose a route')
-  p.innerHTML='<div class="tiles">'+catalog.map((s,i)=>'<button class="tile" data-id="'+s.id+'"><img src="media/'+s.id+'.jpg" alt=""><span><b>0'+(i+1)+'</b>'+(zh?s.cn:s.en)+'<small>'+s.length+'</small></span></button>').join('')+'</div><p><button id="miniAtlas">'+pick('东京地图','Tokyo map')+'</button>　/　<button id="miniLight">'+pick('光影对照','Lighting study')+'</button>　/　<button id="miniClip">'+pick('12 秒样片','12s clip')+'</button>　/　<a href="media/trailer.mp4" target="_blank" rel="noopener">'+pick('16∶9 预告','16∶9 trailer')+'</a></p>'
+  p.innerHTML='<div class="tiles">'+catalog.map((s,i)=>'<button class="tile" data-id="'+s.id+'"><img src="media/'+s.id+'.jpg?v=cam2" alt=""><span><b>0'+(i+1)+'</b>'+(zh?s.cn:s.en)+'<small>'+s.length+'</small></span></button>').join('')+'</div><p><button id="miniAtlas">'+pick('东京地图','Tokyo map')+'</button>　/　<button id="miniLight">'+pick('光影对照','Lighting study')+'</button>　/　<button id="miniClip">'+pick('12 秒样片','12s clip')+'</button>　/　<a href="media/trailer.mp4?v=cam2" target="_blank" rel="noopener">'+pick('16∶9 预告','16∶9 trailer')+'</a></p>'
   for(const b of p.querySelectorAll('[data-id]'))b.onclick=()=>{d.close();preview=false;load(b.dataset.id).catch(e=>{displayed();toast(String(e),12000)})}
   $('miniAtlas').onclick=()=>panel('map');$('miniLight').onclick=()=>panel('light');$('miniClip').onclick=()=>{d.close();preview=true;load('yoko')}
  }else{
@@ -162,7 +167,7 @@ function panel(mode){
 $('close').onclick=()=>$('dialog').close();$('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 $('lang').onclick=()=>{zh=!zh;lang()};$('atlas').onclick=()=>panel('map');$('grade').onclick=()=>panel('light');$('library').onclick=()=>panel('list')
 $('play').onclick=toggle;$('resume').onclick=play;$('science').onclick=research;$('shut').onclick=research;$('fs').onclick=full;$('home').onclick=home
-$('cam').onclick=()=>{back=!back;const u=new URL(location.href);if(back)u.searchParams.set('view','chase');else u.searchParams.delete('view');history.replaceState(null,'',u);if(scene.id=='field'&&fixedYaw==null)home();source(video.currentTime,!video.paused)}
+$('cam').onclick=()=>{back=!back;const u=new URL(location.href);if(back)u.searchParams.set('view','chase');else if(scene.id=='field')u.searchParams.set('view','roof');else u.searchParams.delete('view');history.replaceState(null,'',u);if(fixedYaw==null)home();source(video.currentTime,!video.paused)}
 $('seek').oninput=()=>{if(video.duration)video.currentTime=video.duration*$('seek').value}
 $('speed').onclick=()=>{rate=({1:1.25,1.25:1.5,1.5:2,2:.5,.5:1})[rate];video.playbackRate=rate;$('speed').textContent=rate+'×'}
 map.onclick=e=>{const q=map.getBoundingClientRect();let x=(e.clientX-q.x)*440/q.width,y=(e.clientY-q.y)*340/q.height,dist=1e9,pos=0;paths.forEach(([a,b],i)=>{let r=(a-x)**2+(b-y)**2;if(r<dist){dist=r;pos=i}});video.currentTime=Math.min(pos/30,video.duration-.04)}

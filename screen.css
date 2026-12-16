@@ -14,6 +14,19 @@ dialog{margin:auto;width:min(1080px,95vw);max-height:88vh;background:#0a1924f5;c
 #panel h3{font-size:16px;margin:32px 0 15px;padding-top:22px;border-top:1px solid #bfd5ef2e}
 @media(max-width:680px){.lookTabs{gap:4px}.lookTabs button{font-size:12px;padding:6px 8px}dialog{padding:14px}.studyMeta{font-size:12px}}
 
+/* follow framing v2 */
+#hint{left:var(--g);transform:none;bottom:146px;padding:8px 13px}
+#notice{bottom:auto;top:18%}
+#resume{top:40%}
+@media(max-width:740px){
+ #hint{display:none}
+ aside{top:80px;bottom:auto;width:109px}
+ #title{top:90px;max-width:calc(100% - 147px)}
+ #title h1{font-size:clamp(17px,4.6vw,25px)}
+ #routeName{line-height:1.4}
+}
+@media(max-height:560px){aside,#hint{display:none}}
+
 #cover{position:fixed;inset:0;pointer-events:none;background:center/cover no-repeat;opacity:1;transition:opacity .23s}
 #cover.ready{opacity:0}
 #loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;font-size:13px;padding:9px 14px;background:#06151dcc;border:1px solid #ffffff21;border-radius:32px;pointer-events:none;z-index:3}
