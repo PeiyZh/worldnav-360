@@ -1,0 +1,178 @@
+[
+  {
+    "id": "am",
+    "JST": "2026-11-20 08:15",
+    "solar_elevation_deg": 18.525,
+    "solar_azimuth_deg": 132.346,
+    "sun_blender_Wm2": 115.19999694824219,
+    "colour": [
+      1,
+      0.79,
+      0.57
+    ],
+    "HDRI_gain": [
+      8.448,
+      9.312,
+      11.616
+    ],
+    "exposure_comp_stops": -1.1,
+    "wetness": 0.04,
+    "practical_scale": 0.18,
+    "seconds": 17.99,
+    "frame": 102
+  },
+  {
+    "id": "noon",
+    "JST": "2026-11-20 12:00",
+    "solar_elevation_deg": 34.262,
+    "solar_azimuth_deg": 189.38,
+    "sun_blender_Wm2": 250.8000030517578,
+    "colour": [
+      1,
+      0.94,
+      0.84
+    ],
+    "HDRI_gain": [
+      19.535999999999998,
+      21.384,
+      24.684
+    ],
+    "exposure_comp_stops": -1.43,
+    "wetness": 0.0,
+    "practical_scale": 0.13,
+    "seconds": 13.7,
+    "frame": 102
+  },
+  {
+    "id": "gold",
+    "JST": "2026-11-20 15:48",
+    "solar_elevation_deg": 7.226,
+    "solar_azimuth_deg": 239.57,
+    "sun_blender_Wm2": 37.79999923706055,
+    "colour": [
+      1,
+      0.55,
+      0.24
+    ],
+    "HDRI_gain": [
+      4.158,
+      3.843,
+      3.7169999999999996
+    ],
+    "exposure_comp_stops": -0.45,
+    "wetness": 0.17,
+    "practical_scale": 0.47,
+    "seconds": 13.76,
+    "frame": 102
+  },
+  {
+    "id": "cloud",
+    "JST": "2026-11-20 13:30",
+    "solar_elevation_deg": 27.596,
+    "solar_azimuth_deg": 212.895,
+    "sun_blender_Wm2": 1.8200000524520874,
+    "colour": [
+      0.93,
+      0.96,
+      1
+    ],
+    "HDRI_gain": [
+      5.824,
+      6.9159999999999995,
+      8.735999999999999
+    ],
+    "exposure_comp_stops": -0.6,
+    "wetness": 0.27,
+    "practical_scale": 0.36,
+    "seconds": 13.67,
+    "frame": 102
+  },
+  {
+    "id": "drizzle",
+    "JST": "2026-11-20 15:30",
+    "solar_elevation_deg": 10.332,
+    "solar_azimuth_deg": 236.65,
+    "sun_blender_Wm2": 0.0,
+    "colour": [
+      0.8,
+      0.88,
+      1
+    ],
+    "HDRI_gain": [
+      1.2325,
+      1.6575,
+      2.295
+    ],
+    "exposure_comp_stops": -0.09,
+    "wetness": 0.76,
+    "practical_scale": 0.68,
+    "seconds": 13.76,
+    "frame": 102
+  },
+  {
+    "id": "after",
+    "JST": "2026-11-20 16:50",
+    "solar_elevation_deg": -4.111,
+    "solar_azimuth_deg": 248.783,
+    "sun_blender_Wm2": 0.0,
+    "colour": [
+      0.82,
+      0.85,
+      1
+    ],
+    "HDRI_gain": [
+      0.108,
+      0.17,
+      0.3
+    ],
+    "exposure_comp_stops": 0.68,
+    "wetness": 0.94,
+    "practical_scale": 1.0,
+    "seconds": 13.72,
+    "frame": 102
+  },
+  {
+    "id": "dry",
+    "JST": "2026-11-20 20:20",
+    "solar_elevation_deg": -46.017,
+    "solar_azimuth_deg": 278.547,
+    "sun_blender_Wm2": 0.0,
+    "colour": [
+      0.8,
+      0.89,
+      1
+    ],
+    "HDRI_gain": [
+      0.018,
+      0.028,
+      0.06
+    ],
+    "exposure_comp_stops": 0.38,
+    "wetness": 0,
+    "practical_scale": 1.15,
+    "seconds": 13.78,
+    "frame": 102
+  },
+  {
+    "id": "wet",
+    "JST": "2026-11-20 20:20",
+    "solar_elevation_deg": -46.017,
+    "solar_azimuth_deg": 278.547,
+    "sun_blender_Wm2": 0.0,
+    "colour": [
+      0.8,
+      0.89,
+      1
+    ],
+    "HDRI_gain": [
+      0.018,
+      0.028,
+      0.06
+    ],
+    "exposure_comp_stops": 0.38,
+    "wetness": 1.0,
+    "practical_scale": 1.15,
+    "seconds": 13.81,
+    "frame": 102
+  }
+]

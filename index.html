@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07151e"><meta name="description" content="Ride with a navigation robot through rain-wet Tokyo and a forest island in five interactive 360° simulation replays.">
+<meta property="og:type" content="website"><meta property="og:title" content="WorldNav 360° · Tokyo After Rain">
+<meta property="og:description" content="Five immersive robot drives · 拖动探索东京与海岛">
+<meta property="og:image" content="https://peiyzh.github.io/worldnav-360/media/yoko.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>TOKYO AFTER RAIN · 雨上がりの渋谷 | WorldNav 360°</title><link rel="stylesheet" href="screen.css"><link rel="icon" href="mark.svg"></head>
+<body><video id="movie" playsinline preload="auto" muted crossorigin="anonymous"></video>
+<canvas id="sphere"></canvas><div id="cover"></div><div class="shade"></div>
+<div id="loading" role="status"><i></i><span data-zh="载入 4K 全景" data-en="Loading 4K panorama"></span></div><header><div class="wordmark"><img alt="" src="mark.svg"><b>WorldNav</b><i></i><span>360°</span></div>
+<div class="headTools"><button id="atlas" data-zh="东京地图" data-en="Map"></button><button id="grade" data-zh="光影" data-en="Light"></button><button id="lang">EN</button><button id="library"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-zh="场景" data-en="Scenes"></span><small>05</small></button></div></header>
+<div id="title"><div id="overline">TOKYO AFTER RAIN</div><h1>雨上がりの渋谷</h1><div class="sub"><span id="routeName"></span><i></i><span id="shot"></span></div></div>
+<div id="hint"><svg viewBox="0 0 40 26"><path d="M6 6C-8 13 6 19 18 19C36 19 46 10 32 6M11 13l7 6-7 5"/></svg><span data-zh="拖动探索全景" data-en="Drag to look around"></span></div>
+<button id="resume" aria-label="Play">▶</button>
+<aside><div id="north">N ↑</div><canvas width="440" height="340" id="map"></canvas><div class="mapfoot"><span id="where"></span><span id="distance"></span></div></aside>
+<div id="research" hidden><div class="researchTop"><span>WORLDNAV  /  <span data-zh="实跑回放" data-en="REPLAY"></span></span><button id="shut">×</button></div>
+<div id="identity"></div><div class="read"><div><strong id="vel"></strong><small>m/s</small></div><div><strong id="mu"></strong><small>μ</small></div><div><strong id="drv"></strong><small data-zh="驾驶" data-en="active"></small></div></div>
+<canvas id="prediction" width="560" height="320"></canvas><div id="keys"></div><div id="event"></div></div>
+<div id="notice" hidden></div>
+<footer><div class="timeline"><time id="elapsed">00:00</time><input type="range" id="seek" aria-label="Time" min="0" max="1" step=".001" value="0"><time id="end"></time></div>
+<nav><div><button id="play" aria-label="Play"></button><button id="sound" aria-label="Audio"></button><button id="speed" aria-label="Speed">1×</button><button id="science"><kbd>M</kbd><span data-zh="科研层" data-en="Telemetry"></span></button></div>
+<div class="right"><button id="cam" aria-label="Camera"></button><button id="home" aria-label="Recenter"></button><button id="fs" aria-label="Fullscreen"></button></div></nav></footer>
+<dialog id="dialog"><div class="panelHead"><h2 id="dialogTitle"></h2><button id="close">×</button></div><div id="panel"></div></dialog>
+<script src="catalog.js"></script><script src="player.js"></script>
+</body></html>
